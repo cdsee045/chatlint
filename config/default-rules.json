@@ -1,0 +1,41 @@
+{
+  "maxStopRetries": 2,
+  "defaultMode": "fast",
+  "requireSemanticInStrictMode": true,
+  "rules": {
+    "no-meta-leak": {
+      "enabled": true,
+      "modes": ["fast", "strict"],
+      "severity": "error"
+    },
+    "no-internal-jargon": {
+      "enabled": true,
+      "modes": ["fast", "strict"],
+      "severity": "error",
+      "internalTerms": [
+        "chatlint",
+        "state.json",
+        "gate.json",
+        "rubric.json",
+        "stop_gate",
+        "stop-gate",
+        "runtime-guard",
+        "Fast Path",
+        "Gated Path"
+      ]
+    },
+    "anti-slop": {
+      "enabled": true,
+      "modes": ["fast", "strict"],
+      "severity": "error",
+      "strictMaxHollowPhrases": 0,
+      "fastMaxHollowPhrases": 1
+    },
+    "research-evidence": {
+      "enabled": true,
+      "modes": ["strict"],
+      "severity": "error",
+      "minContentLength": 120
+    }
+  }
+}

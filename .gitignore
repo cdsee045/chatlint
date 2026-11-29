@@ -1,0 +1,11 @@
+# Runtime state & local artifacts
+.chatlint/
+*.log
+*.tmp
+
+# Node / OS / Editor
+node_modules/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

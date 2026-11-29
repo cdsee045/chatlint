@@ -1,0 +1,17 @@
+{
+  "name": "chatlint",
+  "displayName": "ChatLint",
+  "version": "0.1.0",
+  "description": "Runtime architecture guard for local AI conversations: isolates side questions from core task state, enforces deterministic & semantic pre-delivery linting, and blocks unverified outputs via lifecycle hooks.",
+  "author": {
+    "name": "cdsee045",
+    "url": "https://github.com/cdsee045"
+  },
+  "homepage": "https://github.com/cdsee045/chatlint",
+  "repository": "https://github.com/cdsee045/chatlint",
+  "suggestedPrompts": [
+    "Initialize a strict research task state and outline the core goal",
+    "Run chatlint check on my draft before delivering the final answer",
+    "Show the current isolated core task state without side-question history"
+  ]
+}
