@@ -11,6 +11,9 @@ description: >-
 
 ChatLint enforces output quality through **architecture and isolation** rather than piling prose corrections into conversation history.
 
+> **CLI Script**: [cli.mjs](../../scripts/cli.mjs) — when installed globally, invoke from any workspace as:
+> `CHATLINT_CLI="$HOME/.gemini/config/plugins/chatlint/scripts/cli.mjs"` (PowerShell / Bash / Zsh: `node "$HOME/.gemini/config/plugins/chatlint/scripts/cli.mjs" ...`).
+
 ## 1. Intake Triage: Separate Side-Questions from Core State
 
 For each incoming user message:
@@ -20,12 +23,12 @@ For each incoming user message:
   - If external lookup/file reading is required, delegate to an ephemeral `research` subagent so intermediate search logs never enter the main conversation.
   - Write **zero bytes** to `state.json`. Only if a side answer changes a core decision, promote a single concise sentence with:
     ```bash
-    node scripts/cli.mjs state cherry-pick --decision "<one-line locked decision>" --artifact-dir "<artifactDir>"
+    node "$HOME/.gemini/config/plugins/chatlint/scripts/cli.mjs" state cherry-pick --decision "<one-line locked decision>" --artifact-dir "<artifactDir>"
     ```
 - **Core-Task Update (`Main State`)**:
   - Persist goal, milestone, constraints, and non-goals into `state.json`:
     ```bash
-    node scripts/cli.mjs state update \
+    node "$HOME/.gemini/config/plugins/chatlint/scripts/cli.mjs" state update \
       --goal "<P0 core goal>" \
       --milestone "<current milestone>" \
       --add-constraint "<hard constraint>" \
@@ -39,7 +42,7 @@ For research reports, architectural plans, or any `strict` core deliverable:
 
 1. Generate the clean task brief strictly from `state.json` (excluding UI chat history):
    ```bash
-   node scripts/cli.mjs state read --brief --artifact-dir "<artifactDir>"
+   node "$HOME/.gemini/config/plugins/chatlint/scripts/cli.mjs" state read --brief --artifact-dir "<artifactDir>"
    ```
 2. Delegate drafting to a fresh Worker subagent receiving **only**:
    - The `state.json` brief
@@ -53,7 +56,7 @@ Before delivering the draft to the user:
 
 ### Layer 1 — Deterministic Linter (0 Token, Hard Check)
 ```bash
-node scripts/cli.mjs check \
+node "$HOME/.gemini/config/plugins/chatlint/scripts/cli.mjs" check \
   --file "<artifactDir>/chatlint/drafts/current.draft.md" \
   --mode strict \
   --artifact-dir "<artifactDir>"
@@ -65,14 +68,14 @@ node scripts/cli.mjs check \
 ### Layer 2 — Stateless Semantic Verifier (`P0 > P1 > P2`)
 1. Generate the zero-history judge prompt (contains only `state.json` + `config/rubric.json` + `draft`):
    ```bash
-   node scripts/cli.mjs judge-prompt \
+   node "$HOME/.gemini/config/plugins/chatlint/scripts/cli.mjs" judge-prompt \
      --file "<artifactDir>/chatlint/drafts/current.draft.md" \
      --artifact-dir "<artifactDir>"
    ```
-2. Run a fresh, stateless Subagent with that exact prompt (or call `node scripts/cli.mjs judge` if `CHATLINT_JUDGE_API_URL` & `CHATLINT_JUDGE_API_KEY` are configured).
+2. Run a fresh, stateless Subagent with that exact prompt (or call `node "$HOME/.gemini/config/plugins/chatlint/scripts/cli.mjs" judge` if `CHATLINT_JUDGE_API_URL` & `CHATLINT_JUDGE_API_KEY` are configured).
 3. Record and validate the judge's JSON verdict (P0 criteria enforce hard veto in code):
    ```bash
-   node scripts/cli.mjs verify-semantic \
+   node "$HOME/.gemini/config/plugins/chatlint/scripts/cli.mjs" verify-semantic \
      --file "<artifactDir>/chatlint/drafts/current.draft.md" \
      --verdict-file "<artifactDir>/chatlint/drafts/verdict.json" \
      --artifact-dir "<artifactDir>"

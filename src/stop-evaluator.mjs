@@ -63,7 +63,7 @@ export function evaluateStopHook({
 
     if (!hasFreshStrictDet) {
       blockReasons.push(
-        "[gate-missing] 当前会话处于 strict 核心任务模式，未检测到本轮有效的确定性 Linter 过检凭证。请将草稿写入沙盒并执行 `node scripts/cli.mjs check --file <draft> --mode strict`。"
+        "[gate-missing] 当前会话处于 strict 核心任务模式，未检测到本轮有效的确定性 Linter 过检凭证。请将草稿写入沙盒并执行 `node \"$HOME/.gemini/config/plugins/chatlint/scripts/cli.mjs\" check --file <draft> --mode strict`。"
       );
     }
 
