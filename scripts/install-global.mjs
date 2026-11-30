@@ -9,7 +9,6 @@ const TARGET_DIR = path.join(os.homedir(), ".gemini", "config", "plugins", "chat
 const COPY_ITEMS = [
   "plugin.json",
   "hooks.json",
-  "mcp_config.json",
   "package.json",
   "README.md",
   "LICENSE",
@@ -18,7 +17,6 @@ const COPY_ITEMS = [
   "config",
   "src",
   "scripts",
-  "ui/dist",
 ];
 
 function main() {
@@ -39,7 +37,6 @@ function main() {
     const src = path.join(PLUGIN_ROOT, item);
     const dst = path.join(TARGET_DIR, item);
     if (!fs.existsSync(src)) continue;
-    fs.mkdirSync(path.dirname(dst), { recursive: true });
     fs.rmSync(dst, { recursive: true, force: true });
     fs.cpSync(src, dst, { recursive: true });
   }
