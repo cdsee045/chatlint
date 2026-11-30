@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "chatlint_ui": {
+      "command": "node",
+      "args": [
+        "${PLUGIN_ROOT}/scripts/mcp-app-server.mjs",
+        "--data-dir=${PLUGIN_DATA}"
+      ]
+    }
+  }
+}

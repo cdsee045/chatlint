@@ -1,8 +1,8 @@
 {
   "name": "chatlint",
   "displayName": "ChatLint",
-  "version": "0.1.0",
-  "description": "Runtime architecture guard for local AI conversations: isolates side questions from core task state, enforces deterministic & semantic pre-delivery linting, and blocks unverified outputs via lifecycle hooks.",
+  "version": "0.2.0",
+  "description": "Runtime architecture guard and minimalist 2D branching chat panel for local AI agents: isolates vertical mainline tasks from rightward detail/side branches, enforces pre-delivery linting, and guards outputs via lifecycle hooks.",
   "author": {
     "name": "cdsee045",
     "url": "https://github.com/cdsee045"

@@ -1,7 +1,7 @@
 {
   "name": "chatlint",
-  "version": "0.1.0",
-  "description": "Architecture-driven runtime linter, clean-context state isolator, and lifecycle hook gate for local AI coding and research agents.",
+  "version": "0.2.0",
+  "description": "Architecture-driven runtime linter, clean-context state isolator, minimalist 2D branching chat MCP App, and lifecycle hook gate for local AI agents.",
   "type": "module",
   "license": "MIT",
   "author": "cdsee045 <https://github.com/cdsee045>",
@@ -20,8 +20,9 @@
     "node": ">=18.0.0"
   },
   "scripts": {
+    "build:ui": "node scripts/build-ui.mjs",
     "test": "node --test test/*.test.mjs",
-    "install:global": "node scripts/install-global.mjs",
+    "install:global": "node scripts/build-ui.mjs && node scripts/install-global.mjs",
     "uninstall:global": "node scripts/install-global.mjs --uninstall",
     "doctor": "node scripts/cli.mjs doctor"
   },
@@ -33,5 +34,8 @@
     "llm-guardrails",
     "hooks",
     "chatlint"
-  ]
+  ],
+  "devDependencies": {
+    "@modelcontextprotocol/ext-apps": "^2.0.4"
+  }
 }
